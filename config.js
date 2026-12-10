@@ -54,7 +54,7 @@ window.PCL_CONFIG = {
   // Slim strip under the header on every page. Leave text empty to fall back to the month by month messages.
   // until: last day it shows (America/Phoenix).
   seasonBar: {
-    text: "Snow contracts: 4 spots left for the season. Christmas tree pickup after the holidays, $50.",
+    text: "Airbnb and rental snow removal, cleared before 7am: 4 season spots left. Christmas tree pickup after the holidays, $50.",
     cta: "Grab a snow spot",
     link: "/snow-removal-flagstaff/",
     pick: "",
