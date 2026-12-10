@@ -311,3 +311,5 @@
 .action-bar.ab-hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
 /* Phones: one set of actions at a time. The header button goes; the bottom bar takes over after the hero. */
 @media (max-width: 820px) { .winter .head-cta .btn { display: none; } }
+/* Phones: one banner only. The snow spots strip stays; the holiday greeting shows on larger screens. */
+@media (max-width: 820px) { .x-holiday { display: none; } }
