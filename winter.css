@@ -299,3 +299,10 @@
 .snow-steps b { color: #fff; }
 .snow-steps span { font-size: var(--t-xs); color: #D5DCD2; }
 @media (max-width: 560px) { .snow-steps { grid-template-columns: 1fr; } }
+.x-holiday { background: linear-gradient(90deg, #7d1f2c, #a52a3a 50%, #7d1f2c); color: #fff; }
+.x-holiday-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; padding-block: 10px; text-align: center; }
+.x-holiday p { margin: 0; font-size: var(--t-sm); }
+.x-holiday-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--x-gold); background: rgb(0 0 0 / .18); color: #fff; font-family: inherit; font-size: var(--t-sm); font-weight: 600; line-height: 1; cursor: pointer; }
+.x-holiday-btn:hover { background: rgb(0 0 0 / .3); }
+.x-holiday-btn[aria-pressed="true"] { background: var(--x-gold); color: var(--x-green); }
+.x-holiday-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
