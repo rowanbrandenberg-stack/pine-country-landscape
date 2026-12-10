@@ -307,3 +307,5 @@
 .x-holiday-btn[aria-pressed="true"] { background: var(--x-gold); color: var(--x-green); }
 .x-holiday-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 820px) { .winter .action-bar a { font-size: .85rem; white-space: nowrap; } }
+.action-bar { transition: transform .25s ease, opacity .25s ease; }
+.action-bar.ab-hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }

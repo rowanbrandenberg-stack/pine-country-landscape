@@ -876,3 +876,21 @@
     });
   })();
 })();
+
+/* Mobile: hide the sticky bottom bar while a booking form is on screen, so it never covers
+   the form or the submit button. It comes back once the visitor scrolls past the form. */
+(function () {
+  "use strict";
+  var bar = document.querySelector(".action-bar");
+  var forms = Array.prototype.slice.call(document.querySelectorAll("#inquiry, #book, #snow-form"));
+  if (!bar || !forms.length || !("IntersectionObserver" in window)) return;
+  var seen = new Set(), typing = false;
+  var sync = function () { bar.classList.toggle("ab-hidden", seen.size > 0 || typing); };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    sync();
+  }, { threshold: 0, rootMargin: "-25% 0px -25% 0px" });
+  forms.forEach(function (f) { io.observe(f); });
+  document.addEventListener("focusin", function (e) { if (e.target.matches("input, select, textarea")) { typing = true; sync(); } });
+  document.addEventListener("focusout", function () { typing = false; setTimeout(sync, 50); });
+})();
