@@ -883,7 +883,9 @@
   "use strict";
   var bar = document.querySelector(".action-bar");
   var forms = Array.prototype.slice.call(document.querySelectorAll("#inquiry, #book, #snow-form"));
-  if (!bar || !forms.length || !("IntersectionObserver" in window)) return;
+  // The hero already has its own buttons, so the bar waits until those scroll off screen.
+  var heroBtns = document.querySelector(".x-hero .x-actions, .sub-hero .hero-actions");
+  if (!bar || !("IntersectionObserver" in window)) return;
   var seen = new Set(), typing = false;
   var sync = function () { bar.classList.toggle("ab-hidden", seen.size > 0 || typing); };
   var io = new IntersectionObserver(function (entries) {
@@ -891,6 +893,12 @@
     sync();
   }, { threshold: 0, rootMargin: "-25% 0px -25% 0px" });
   forms.forEach(function (f) { io.observe(f); });
+  if (heroBtns) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top > 0) seen.add(heroBtns); else seen.delete(heroBtns); });
+      sync();
+    }, { threshold: 0 }).observe(heroBtns);
+  }
   document.addEventListener("focusin", function (e) { if (e.target.matches("input, select, textarea")) { typing = true; sync(); } });
   document.addEventListener("focusout", function () { typing = false; setTimeout(sync, 50); });
 })();
