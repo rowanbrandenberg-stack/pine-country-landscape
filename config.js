@@ -45,12 +45,21 @@ window.PCL_CONFIG = {
   horizonDays: 28,
 
   // Bookable services. id must match SERVICES in apps-script/Code.gs.
-  // Holiday season: only estimates and cleanups are on the live calendar. Regular landscape work is on the spring waitlist.
-  // Tree installs, junk removal and the snow list come in through the short form.
+  // Winter 2026 to 2027: only on site estimates are on the live calendar (junk hauls and roof heat cable).
+  // Junk removal, heat cable, Christmas tree pickup and the spring waitlist come in through the short form.
   services: [
-    { id: "estimate", name: "On site estimate", minutes: 60, price: "Free", note: "Cleanups and junk hauls: we look at it together and you get a written price. No charge." },
-    { id: "cleanup", name: "Yard cleanup", minutes: 180, price: "From $450", note: "Needles, cones, leaves, weeds and debris, hauled away." }
+    { id: "estimate", name: "On site estimate", minutes: 60, price: "No charge", note: "Junk hauls and roof heat cable: we look at it together and you get a written price." }
   ],
+
+  // Slim strip under the header on every page. Leave text empty to fall back to the month by month messages.
+  // until: last day it shows (America/Phoenix).
+  seasonBar: {
+    text: "Christmas tree pickup after the holidays, $50. Book now and we grab it Dec 26 on.",
+    cta: "Book a pickup",
+    link: "/?pick=pickup#inquiry",
+    pick: "pickup",
+    until: "2027-01-15"
+  },
 
   // Snow pricing shown on the site.
   // Snow contracts for the 2026-27 season. These numbers also fill the online snow contract.
@@ -91,7 +100,7 @@ window.PCL_CONFIG = {
   // (see the note at the top of index.html).
   // All dates are calendar dates in America/Phoenix.
   christmas: {
-    enabled: true,
+    enabled: false,
     campaign: "Christmas by Pine Country",
     // The strip and Christmas text wording only show between these dates.
     showFrom: "2026-11-01",

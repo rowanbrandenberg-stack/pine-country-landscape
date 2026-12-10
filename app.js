@@ -64,7 +64,8 @@
     var bar = document.querySelector("[data-season]");
     if (bar) {
       var d = new Date(), m = d.getMonth() + 1, day = d.getDate(), t = null;
-      if (X.inWindow && X.cfg.announcement) t = esc(X.cfg.announcement) + ' <a href="' + esc(X.cfg.announcementLink || "/#inquiry") + '" data-holiday-pick="tree">' + esc(X.cfg.announcementCta || "Request a tree install") + "</a>";
+      if (C.seasonBar && C.seasonBar.text && (!C.seasonBar.until || phxToday() <= C.seasonBar.until)) t = esc(C.seasonBar.text) + (C.seasonBar.cta ? ' <a href="' + esc(C.seasonBar.link || "/#inquiry") + '"' + (C.seasonBar.pick ? ' data-holiday-pick="' + esc(C.seasonBar.pick) + '"' : "") + ">" + esc(C.seasonBar.cta) + "</a>" : "");
+      else if (X.inWindow && X.cfg.announcement) t = esc(X.cfg.announcement) + ' <a href="' + esc(X.cfg.announcementLink || "/#inquiry") + '" data-holiday-pick="tree">' + esc(X.cfg.announcementCta || "Request a tree install") + "</a>";
       else if (!C.christmas && (m === 11 || m === 12)) t = 'Holiday season is here: Christmas tree installs, and the cookies are on us. <a href="/#inquiry">Book yours</a>';
       else if (m === 10) t = 'Fall cleanup spots are filling up. <a href="/#inquiry">Book an estimate</a>';
       else if (m === 9 && day >= 15) t = 'Hard freeze is coming. Winterize sprinklers from $165 before it hits. <a href="/#inquiry">Book an estimate</a>';
@@ -267,14 +268,20 @@
     var syncForm = function () {
       var tree = kindNow() === "tree";
       if (treeBox) { treeBox.hidden = !tree; $$("input, select, textarea", treeBox).forEach(function (el) { el.disabled = !tree; }); }
+      var kNow = kindNow(), boxed = false;
+      $$("[data-kind-fields]", iq).forEach(function (box) {
+        var on = box.getAttribute("data-kind-fields") === kNow; if (on) boxed = true;
+        box.hidden = !on; $$("input, select, textarea", box).forEach(function (el) { el.disabled = !on; });
+      });
       $$("[data-show]", iq).forEach(function (el) {
         var p = el.getAttribute("data-show").split("="), on = tree && (iq[p[0]] && iq[p[0]].tagName === "SELECT" ? iq[p[0]].value : radioVal(p[0])) === p[1];
         el.hidden = !on; $$("input, select, textarea", el).forEach(function (f) { f.disabled = !on; });
       });
       var lab = $("[data-desc-label]", iq);
-      if (lab) lab.innerHTML = tree ? 'Anything else? <span class="opt-tag">optional</span>' : "What do you need done?";
-      iq.description.placeholder = tree ? "The room it goes in, the kind of tree you like, questions for Rowan" : "Example: pine needle cleanup in the front and side yard, and an old couch to haul off";
-      var sb = $("[data-submit-label]", iq); if (sb) sb.textContent = tree ? "Send my tree request" : "Send my request";
+      if (lab) lab.innerHTML = tree || boxed ? 'Anything else? <span class="opt-tag">optional</span>' : "What do you need done?";
+      var ph = { junk: "Example: an old couch, a pile of scrap wood by the shed, gate code", heat: "Example: ice builds up over the front porch every winter", pickup: "Example: tree will be by the garage, gate code 1234", waitlist: "Example: paver patio out back, about 12 by 14 ft, sometime in April" };
+      iq.description.placeholder = tree ? "The room it goes in, the kind of tree you like, questions for Rowan" : (ph[kNow] || "Tell us about the work you have in mind");
+      var sb = $("[data-submit-label]", iq); if (sb) sb.textContent = tree ? "Send my tree request" : kNow === "pickup" ? "Book my tree pickup" : kNow === "waitlist" ? "Join the spring waitlist" : "Send my request";
       var pref = radioVal("prefer") || "Text", wantsEmail = pref === "Email";
       var po = $('[data-opt="phone"]', iq), eo = $('[data-opt="email"]', iq);
       if (po) po.hidden = !wantsEmail; if (eo) eo.hidden = wantsEmail;
@@ -362,7 +369,18 @@
         if (when === "weekend" && !iq.treeWeekend.value) return bad(iq.treeWeekend, "iq-weekend-err", "Pick the weekend you would like.");
         td = treeDetails();
         f.description = (td.lines.join("\n") + (f.description ? "\nNotes: " + f.description : "")).slice(0, 1450);
-      } else if (!f.description) return bad(iq.description, "iq-desc-err", "Tell us a little about the work.");
+      } else {
+        // Answers from the per service fields ride along in the description the backend already saves and emails.
+        var kBox = $('[data-kind-fields="' + kindNow() + '"]', iq), lines = [], miss = null;
+        if (kBox) $$("[data-detail]", kBox).forEach(function (el) {
+          var v = el.tagName === "FIELDSET" ? radioVal(el.getAttribute("data-name")) : el.value;
+          if (!v && el.hasAttribute("data-need") && !miss) miss = el;
+          if (v) lines.push(el.getAttribute("data-detail") + ": " + v);
+        });
+        if (miss) return bad(miss, miss.getAttribute("data-err-id") || "iq-desc-err", miss.getAttribute("data-need"));
+        if (!kBox && !f.description) return bad(iq.description, "iq-desc-err", "Tell us a little about the work.");
+        if (lines.length) f.description = (lines.join("\n") + (f.description ? "\nNotes: " + f.description : "")).slice(0, 1450);
+      }
       if (iq.website.value) return;
       // One request id per filled out form: a retry after a timeout or a double tap cannot create a second lead.
       if (!iqRid) iqRid = "iq-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
@@ -391,7 +409,7 @@
           $("[data-inq-done-text]", done).textContent = (res.preview ? "Preview only, nothing was sent. " : "") + "Thanks, " + first + ". Rowan has your request and will get back to you " + how + "." + (f.email ? " A confirmation is on its way to " + f.email + "." : "");
         }
         var bookId = bookFor(payload.service, f.description), bookA = $("[data-inq-book]", done);
-        if (payload.kind === "tree" || payload.kind === "waitlist" || payload.kind === "junk") { if (bookA) bookA.parentNode.hidden = true; var bn = $(".inq-book-note", done); if (bn) bn.hidden = true; bookA = null; }
+        if (payload.kind === "tree" || payload.kind === "waitlist" || payload.kind === "junk" || payload.kind === "pickup") { if (bookA) bookA.parentNode.hidden = true; var bn = $(".inq-book-note", done); if (bn) bn.hidden = true; bookA = null; }
         if (bookA) {
           if (payload.service === "snow") { bookA.href = "/snow-removal-flagstaff/"; bookA.textContent = "See how the snow list works"; }
           else {
