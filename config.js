@@ -54,10 +54,10 @@ window.PCL_CONFIG = {
   // Slim strip under the header on every page. Leave text empty to fall back to the month by month messages.
   // until: last day it shows (America/Phoenix).
   seasonBar: {
-    text: "Christmas tree pickup after the holidays, $50. Book now and we grab it Dec 26 on.",
-    cta: "Book a pickup",
-    link: "/?pick=pickup#inquiry",
-    pick: "pickup",
+    text: "Snow contracts: 4 spots left for the season. Christmas tree pickup after the holidays, $50.",
+    cta: "Grab a snow spot",
+    link: "/snow-removal-flagstaff/",
+    pick: "",
     until: "2027-01-15"
   },
 
@@ -65,23 +65,21 @@ window.PCL_CONFIG = {
   // Snow contracts for the 2026-27 season. These numbers also fill the online snow contract.
   snow: {
     seasonStart: "November 1, 2026",
-    seasonEnd: "April 15, 2027",
+    seasonEnd: "April 1, 2027",
     trigger: "2 inches",
     plans: [
-      { id: "driveway", name: "Driveway Season", price: 800, tag: "Most popular", walks: false,
-        note: "Your driveway cleared after every storm of 2 inches or more, Nov 1 to Apr 15. No limit on storms." },
-      { id: "full", name: "Full Clear Season", price: 1450, tag: "", walks: true,
-        note: "Driveway plus front walk, steps and entry by hand, every storm. First stops on our route." }
+      { id: "full", name: "Season Snow Contract", price: 1500, tag: "4 spots left", walks: true,
+        note: "Driveway, front walk, steps and entry cleared after every storm of 2 inches or more, Nov 1 to Apr 1. No limit on storms." }
     ],
-    perPush: "$125",
+    perPush: "$100",
     walks: "$35",
     // Payment and cancellation terms printed on the snow contract.
     payments: 4,
     payment: "Paid in 4 equal monthly payments. No deposit to sign up.",
-    missedCredit: "$125",
-    // Route spots. Update spotsLeft as contracts sign; set to null to hide the counter.
-    spotsTotal: 25,
-    spotsLeft: 25
+    missedCredit: "$100",
+    // Season contract spots. Update spotsLeft as contracts sign; 0 shows "full", null hides the counter.
+    spotsTotal: null,
+    spotsLeft: 4
   },
 
 

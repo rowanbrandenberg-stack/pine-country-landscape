@@ -100,7 +100,7 @@
   }
   if (C.insured) $$("[data-insured]").forEach(function (el) { el.hidden = false; });
   if (C.snow && typeof C.snow.spotsLeft === "number") $$("[data-spots]").forEach(function (el) {
-    el.textContent = C.snow.spotsLeft >= C.snow.spotsTotal ? "Only " + C.snow.spotsTotal + " route spots this winter. First come, first served." : C.snow.spotsLeft > 0 ? C.snow.spotsLeft + " of " + C.snow.spotsTotal + " route spots left" : "Route full for this winter. Reserve below and we will call if a spot opens.";
+    el.textContent = C.snow.spotsLeft > 1 ? "Only " + C.snow.spotsLeft + " season spots left" : C.snow.spotsLeft === 1 ? "Only 1 season spot left" : "Season contracts are full. Per push service is still open.";
     el.hidden = false;
   });
   if (C.snow) $$("[data-snow]").forEach(function (el) { var v = C.snow[el.getAttribute("data-snow")]; if (v) el.textContent = v; });
@@ -648,7 +648,7 @@
   if (sf && sf.plan) {
     var walksOpt = $("[data-walks-opt]", sf);
     var syncWalks = function () { if (walksOpt) walksOpt.hidden = sf.plan.value === "full"; };
-    sf.plan.addEventListener("change", syncWalks); syncWalks();
+    sf.addEventListener("change", syncWalks); syncWalks();
   }
   if (sf) sf.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -663,7 +663,7 @@
     };
     var season = d.plan === "driveway" || d.plan === "full";
     if (d.plan === "full") d.walks = true;
-    var planName = { "per-push": "Snow list, on call" }[d.plan] || d.plan;
+    var planName = { "per-push": "Snow per push, $100 automatic at 2 in", "full": "Season snow contract, $1,500" }[d.plan] || d.plan;
     var canSign = season && d.driveway === "standard";
     var signUrl = "/contract/?t=snow&plan=" + d.plan + "&" + ["name", "address", "phone", "email", "notes"].map(function (k) { return k + "=" + encodeURIComponent(d[k]); }).join("&") + (d.walks && d.plan === "driveway" ? "&walks=1" : "");
     d.notes = ("[" + planName + "] " + d.notes).trim();
@@ -674,7 +674,7 @@
         msg(out, "Spot held. Taking you to your contract...", "ok");
         setTimeout(function () { location.href = signUrl; }, 700);
       } else if (ok) {
-        sf.reset(); msg(out, "You are on the snow list. A standard driveway and walks is $99 a snowfall. Rowan will text you to confirm.", "ok");
+        sf.reset(); msg(out, "You are signed up for per push service at " + (C.snow.perPush || "$100") + " a push, automatic at " + (C.snow.trigger || "2 inches") + ". Rowan will text you to confirm.", "ok");
       } else msg(out, "That did not go through. Text " + C.phoneDisplay + " and we will set you up.", "err");
     };
     var req = LIVE ? api(d) : new Promise(function (r) { setTimeout(function () { r({ ok: true, preview: true }); }, 600); });

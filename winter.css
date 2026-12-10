@@ -291,3 +291,5 @@
 .x-crew b { font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; color: var(--x-green); }
 .x-crew span { font-size: var(--t-sm); color: var(--x-muted); }
 .x-photo-alt figcaption { margin-top: 4px; }
+.winter .nav a { white-space: nowrap; }
+@media (max-width: 1380px) { .winter .head-cta .phone { display: none; } }
