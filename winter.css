@@ -293,3 +293,9 @@
 .x-photo-alt figcaption { margin-top: 4px; }
 .winter .nav a { white-space: nowrap; }
 @media (max-width: 1380px) { .winter .head-cta .phone { display: none; } }
+.snow-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: st; }
+.snow-steps li { counter-increment: st; background: rgb(255 255 255 / .07); border: 1px solid rgb(214 166 58 / .45); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.snow-steps li::before { content: counter(st); font: 600 1.4rem/1 var(--f-display); color: var(--x-gold); }
+.snow-steps b { color: #fff; }
+.snow-steps span { font-size: var(--t-xs); color: #D5DCD2; }
+@media (max-width: 560px) { .snow-steps { grid-template-columns: 1fr; } }
