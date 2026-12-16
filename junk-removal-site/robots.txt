@@ -13,4 +13,4 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-Sitemap: https://DOMAIN-TO-CONFIRM/sitemap.xml
+Sitemap: https://pinecountryjunkremoval.com/sitemap.xml
