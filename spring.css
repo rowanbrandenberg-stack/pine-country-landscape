@@ -1,0 +1,58 @@
+/* Spring 2027 homepage and the pavers and turf pages. Builds on styles.css (brand: pine #1c3328, gold #d6a63a, off white #eef1ea). */
+
+/* Proof strip under the hero */
+.proof-strip { background: var(--surface); border-bottom: 1px solid var(--line); }
+.proof-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.proof-in > div { padding: 22px 20px; display: grid; gap: 4px; border-left: 1px solid var(--line); }
+.proof-in > div:first-child { border-left: 0; padding-left: 0; }
+.proof-in b { font-family: var(--f-display); font-weight: 400; font-size: 1.12rem; color: var(--ink); }
+.proof-in span { font-size: var(--t-sm); color: var(--muted); line-height: 1.45; }
+@media (max-width: 900px) { .proof-in { grid-template-columns: 1fr 1fr; } .proof-in > div { border-left: 0; padding: 16px 0; border-top: 1px solid var(--line); } .proof-in > div:nth-child(-n+2) { border-top: 0; } .proof-in > div:nth-child(even) { padding-left: 16px; } }
+@media (max-width: 520px) { .proof-in { grid-template-columns: 1fr; } .proof-in > div:nth-child(even) { padding-left: 0; } .proof-in > div:nth-child(2) { border-top: 1px solid var(--line); } }
+
+/* Pavers and turf cards */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.duo-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; box-shadow: var(--shadow); }
+.duo-card > img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.duo-body { padding: 26px; display: grid; gap: 14px; align-content: start; }
+.duo-body h3 { font-size: var(--t-xl); line-height: 1.1; }
+.duo-body > p { color: var(--muted); }
+.duo-actions { display: grid; gap: 10px; justify-items: start; margin-top: 6px; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 26px; font-size: var(--t-sm); }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 12px; height: 7px; border-left: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold); transform: rotate(-45deg); }
+.price-line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); margin: 0; font-size: var(--t-sm); }
+.price-line b { color: var(--ink); white-space: nowrap; }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+
+/* Spring waitlist band */
+.waitlist-band { background: radial-gradient(120% 120% at 0% 0%, var(--pine-2) 0%, var(--pine) 70%); color: var(--on-pine); }
+.waitlist-in { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; padding-block: clamp(36px, 5vw, 64px); }
+.waitlist-in h2 { font-size: var(--t-xl); margin: 6px 0 10px; }
+.waitlist-in p:not(.eyebrow) { color: var(--on-pine-muted); max-width: 62ch; }
+@media (max-width: 760px) { .waitlist-in { grid-template-columns: 1fr; } .waitlist-in .btn { justify-self: start; } }
+
+/* Crew list */
+.crew-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.crew-list li { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.crew-list span { color: var(--muted); font-size: var(--t-sm); }
+
+/* Form pieces used by the request form */
+.choice { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choice legend { padding: 0; margin-bottom: 8px; font-size: var(--t-sm); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.seg label { position: relative; display: block; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.seg span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); font-size: var(--t-sm); font-weight: 600; color: var(--ink); transition: border-color .15s, background .15s; }
+.seg label:hover span { border-color: var(--pine-2); }
+.seg input:checked + span { border-color: var(--pine); background: var(--pine); color: var(--on-pine); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice[data-invalid] .seg span { border-color: var(--err); }
+.field-err { font-size: var(--t-sm); font-weight: 600; color: var(--err); margin: 4px 0 0; }
+.field-err[hidden], .kind-fields[hidden] { display: none; }
+.kind-fields { display: grid; gap: 14px; }
+.inq-form { display: grid; gap: 14px; }
+
+/* Sub page hero photo for pavers and turf pages */
+.pt-hero-photo { margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+.pt-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }

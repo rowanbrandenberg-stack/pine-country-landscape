@@ -279,9 +279,9 @@
       });
       var lab = $("[data-desc-label]", iq);
       if (lab) lab.innerHTML = tree || boxed ? 'Anything else? <span class="opt-tag">optional</span>' : "What do you need done?";
-      var ph = { junk: "Example: an old couch, a pile of scrap wood by the shed, gate code", heat: "Example: ice builds up over the front porch every winter", pickup: "Example: tree will be by the garage, gate code 1234", waitlist: "Example: paver patio out back, about 12 by 14 ft, sometime in April" };
+      var ph = { junk: "Example: an old couch, a pile of scrap wood by the shed, gate code", heat: "Example: ice builds up over the front porch every winter", pickup: "Example: tree will be by the garage, gate code 1234", pavers: "Example: patio off the back deck for a fire pit, about 16 by 20 ft", turf: "Example: front lawn, dogs use it a lot, want it green year round", both: "Example: paver patio out back plus turf in the side yard", waitlist: "Example: paver patio out back, about 12 by 14 ft, sometime in April" };
       iq.description.placeholder = tree ? "The room it goes in, the kind of tree you like, questions for Rowan" : (ph[kNow] || "Tell us about the work you have in mind");
-      var sb = $("[data-submit-label]", iq); if (sb) sb.textContent = tree ? "Send my tree request" : kNow === "pickup" ? "Book my tree pickup" : kNow === "waitlist" ? "Join the spring waitlist" : "Send my request";
+      var sb = $("[data-submit-label]", iq); if (sb) sb.textContent = tree ? "Send my tree request" : kNow === "pickup" ? "Book my tree pickup" : kNow === "waitlist" || kNow === "pavers" || kNow === "turf" || kNow === "both" ? "Get on the spring list" : "Send my request";
       var pref = radioVal("prefer") || "Text", wantsEmail = pref === "Email";
       var po = $('[data-opt="phone"]', iq), eo = $('[data-opt="email"]', iq);
       if (po) po.hidden = !wantsEmail; if (eo) eo.hidden = wantsEmail;
@@ -378,7 +378,8 @@
           if (v) lines.push(el.getAttribute("data-detail") + ": " + v);
         });
         if (miss) return bad(miss, miss.getAttribute("data-err-id") || "iq-desc-err", miss.getAttribute("data-need"));
-        if (!kBox && !f.description) return bad(iq.description, "iq-desc-err", "Tell us a little about the work.");
+        $$("[data-detail-all]", iq).forEach(function (el) { if (el.value) lines.push(el.getAttribute("data-detail-all") + ": " + el.value); });
+        if (!kBox && !lines.length && !f.description) return bad(iq.description, "iq-desc-err", "Tell us a little about the work.");
         if (lines.length) f.description = (lines.join("\n") + (f.description ? "\nNotes: " + f.description : "")).slice(0, 1450);
       }
       if (iq.website.value) return;

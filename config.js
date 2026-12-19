@@ -48,17 +48,17 @@ window.PCL_CONFIG = {
   // Winter 2026 to 2027: only on site estimates are on the live calendar (junk hauls and roof heat cable).
   // Junk removal, heat cable, Christmas tree pickup and the spring waitlist come in through the short form.
   services: [
-    { id: "estimate", name: "On site estimate", minutes: 60, price: "No charge", note: "Junk hauls and roof heat cable: we look at it together and you get a written price." }
+    { id: "estimate", name: "On site project walk", minutes: 60, price: "No charge", note: "Pavers, turf or other projects: Rowan walks it with you and you get a written proposal." }
   ],
 
   // Slim strip under the header on every page. Leave text empty to fall back to the month by month messages.
   // until: last day it shows (America/Phoenix).
   seasonBar: {
-    text: "Airbnb and rental snow removal, cleared before 7am: 4 season spots left. Christmas tree pickup after the holidays, $50.",
-    cta: "Grab a snow spot",
-    link: "/snow-removal-flagstaff/",
-    pick: "",
-    until: "2027-01-15"
+    text: "Spring 2027 paver and turf projects are booking now. Limited spots each season.",
+    cta: "Hold my spot",
+    link: "/?pick=pavers#inquiry",
+    pick: "pavers",
+    until: "2027-05-31"
   },
 
   // Snow pricing shown on the site.
