@@ -68,19 +68,19 @@
     var S = C.snow || {};
     var plans = S.plans || [{ id: "driveway", name: "Driveway Season", price: 800, walks: false }];
     var P = plans.filter(function (p) { return p.id === planId; })[0] || plans[0];
-    var price = Number(P.price) || 800, walks = num(S.walks) || 35, n = S.payments || 4;
+    var price = Number(P.price) || 800, walks = num(S.walks) || 35, n = S.payments || 1;
     var each = Math.round(price / n * 100) / 100, credit = S.missedCredit || "$125";
     return {
       type: "snow", planId: P.id, title: "Snow Removal Agreement: " + P.name, total: price, walksPrice: walks, walksIncluded: !!P.walks,
-      summary: [["Plan", P.name], ["Season", (S.seasonStart || "November 1, 2026") + " to " + (S.seasonEnd || "April 15, 2027")], ["Season price", money(price)], ["Payment", n + " monthly payments of " + money(each) + ", no deposit"]],
+      summary: [["Plan", P.name], ["Season", (S.seasonStart || "November 1, 2026") + " to " + (S.seasonEnd || "April 15, 2027")], ["Season price", money(price)], ["Payment", n > 1 ? n + " monthly payments of " + money(each) + ", no deposit" : "One flat payment of " + money(price)]],
       body: function (f) {
         return [
           ["What we do", "<p>We clear the driveway at the service address after every snowfall of " + esc(S.trigger || "2 inches") + " or more between " + esc(S.seasonStart || "November 1, 2026") + " and " + esc(S.seasonEnd || "April 15, 2027") + ". Season clients are on our priority route, and there is no limit on the number of storms. This price is for a standard residential driveway (2 car, up to 60 feet).</p><p>" +
             (P.walks ? "Included: the front walk, steps and entry cleared by hand on every visit, and your home is among the first stops on our route." : (f.walks ? "Added: the front walk, steps and entry cleared by hand on every visit for " + money(walks) + " per visit, billed monthly with your payment." : "Walks and steps are not included. You can add them any time for " + money(walks) + " per visit.")) + "</p>"],
-          ["Price and payment", "<p>Season price: <b>" + money(price) + "</b>, including all applicable taxes.</p><p>Advance deposit: <b>$0</b>. Progress payments: <b>" + n + " equal payments of " + money(each) + "</b>. The first is invoiced when we countersign this agreement, and the rest on the 1st of each of the next " + (n - 1) + " months. Card or cash.</p>"],
+          ["Price and payment", "<p>Season price: <b>" + money(price) + "</b>, including all applicable taxes.</p><p>" + (n > 1 ? "Advance deposit: <b>$0</b>. Progress payments: <b>" + n + " equal payments of " + money(each) + "</b>. The first is invoiced when we countersign this agreement, and the rest on the 1st of each of the next " + (n - 1) + " months." : "Paid in full with <b>one flat payment of " + money(price) + "</b>, invoiced when we countersign this agreement. No other payments for the season.") + " Card or cash.</p>"],
           ["How the route works", "<ul><li>We start clearing once snowfall reaches the trigger depth. During long storms we may clear more than once.</li><li>Season clients are always cleared before on call requests.</li><li>Snow is piled where you tell us in your notes, or where it does the least harm.</li><li>Please park cars off the driveway when you can and mark the edges of your driveway before the first storm. We can stake it for you on request.</li></ul>"],
-          ["Our promise", "<p>If we miss a qualifying storm, tell us and we credit " + esc(credit) + " on your next payment, or refund it if your payments are complete.</p>"],
-          ["Cancellation", "<p>You can cancel within 3 business days of signing for a full refund. After that you can cancel any time with 14 days notice by text or email; payments not yet due are canceled and payments already made are not refunded, except for missed storm credits. Estimated completion of all work: " + esc(S.seasonEnd || "April 15, 2027") + ".</p>"]
+          ["Our promise", "<p>If we miss a qualifying storm, tell us and we " + (n > 1 ? "credit " + esc(credit) + " on your next payment, or refund it if your payments are complete." : "refund you " + esc(credit) + ".") + "</p>"],
+          ["Cancellation", "<p>You can cancel within 3 business days of signing for a full refund. After that you can cancel any time with 14 days notice by text or email; " + (n > 1 ? "payments not yet due are canceled and payments already made are not refunded, except for missed storm credits." : "the season payment is not refunded, except for missed storm refunds.") + " Estimated completion of all work: " + esc(S.seasonEnd || "April 15, 2027") + ".</p>"]
         ];
       }
     };

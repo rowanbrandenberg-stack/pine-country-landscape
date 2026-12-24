@@ -74,8 +74,8 @@ window.PCL_CONFIG = {
     perPush: "$100",
     walks: "$35",
     // Payment and cancellation terms printed on the snow contract.
-    payments: 4,
-    payment: "Paid in 4 equal monthly payments. No deposit to sign up.",
+    payments: 1,
+    payment: "One flat payment for the season, invoiced when we countersign.",
     missedCredit: "$100",
     // Season contract spots. Update spotsLeft as contracts sign; 0 shows "full", null hides the counter.
     spotsTotal: null,
