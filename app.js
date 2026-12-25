@@ -393,6 +393,7 @@
       var opt = iq.service.options[iq.service.selectedIndex], tag = opt && opt.getAttribute("data-tag");
       if (tag) f.description = "[" + tag + "] " + f.description;
       var payload = Object.assign({ action: "inquiry", rid: iqRid, service: iq.service.value, kind: (opt && opt.getAttribute("data-key")) || "", prefer: prefer, photos: iqShots, page: location.pathname, ref: document.referrer.slice(0, 200), utm: utm, website: iq.website.value }, f);
+      if (window.pclYardCampaign) payload.utm = [payload.utm, window.pclYardCampaign()].filter(Boolean).join(" / ");
       if (td) payload.tree = { hasTree: td.hasTree, treeWhere: td.treeWhere, height: td.height, ceiling: td.ceiling, stand: td.stand, when: td.when, date: td.date, weekend: td.weekend, stairs: td.stairs, access: td.access };
       var timeout = new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 45000); });
       var req = LIVE ? Promise.race([api(payload), timeout]) : new Promise(function (r) { setTimeout(function () { r({ ok: true, preview: true }); }, 700); });
