@@ -4,7 +4,7 @@
   const studio = ['/yard/', '/yard/index.html', '/yard'].includes(location.pathname);
   if (!studio && !['/', '/index.html'].includes(location.pathname)) return;
   const $ = q => document.querySelector(q);
-  const hero = $('.hero2 a[data-track="cta_click"][data-label="hero"][href="#inquiry"]');
+  const hero = $('.hero2 a[href="/yard/"]');
   const form = $('#inq-form'), done = $('#inq-done'), service = $('#iq-svc');
   const notes = $('#iq-desc'), input = $('#iq-photos'), thumbs = $('#iq-thumbs');
   if (!studio) {
@@ -14,15 +14,16 @@
 
   const pick = new URLSearchParams(location.search).get('pick');
   const returning = location.hash === '#inquiry' && ['pavers', 'turf', 'both'].includes(pick);
-  const key = 'pcl-yard-brief-v1', group = 'pcl-yard-arm-v1', visit = 'pcl-yard-exposure-v1';
+  const key = 'pcl-yard-brief-v1';
   const modes = ['self', 'team', 'estimate'];
-  let arm, exposed = false, lane = '', entry = null;
+  const arm = "design";
+  let exposed = true, lane = '', entry = null;
 
   // Only fixed event names and allowlisted categories. No URL, ID, contact or form data.
   function metric(ev, choice) {
     if (!exposed) return;
     try {
-      const once = 'pcl-yard-once-v1:' + ev;
+      const once = 'pcl-yard-once-v2:' + ev;
       if (sessionStorage.getItem(once)) return;
       sessionStorage.setItem(once, '1');
       const label = arm + (ev === 'yard_choice' ? ':' + choice : ev === 'yard_return' || ev === 'yard_inquiry' ? lane : '');
@@ -36,41 +37,17 @@
     } catch (_) { /* Analytics cannot break the form. */ }
   }
 
-  // Optional /yard/ hook. Direct visits have no assignment and never enter the randomized test.
+  // Yard Studio is permanent. Keep these events distinct from the retired randomized pilot.
   if (studio) {
-    try {
-      arm = localStorage.getItem(group);
-      exposed = arm === 'trial' && sessionStorage.getItem(visit) === arm;
-      window.pclTrackYardChoice = mode => {
-        if (modes.includes(mode)) metric('yard_choice', mode);
-      };
-    } catch (_) { /* Studio remains functional without tracking. */ }
+    window.pclTrackYardChoice = mode => {
+      if (modes.includes(mode)) metric('yard_choice', mode);
+    };
     return;
   }
-
-  try {
-    arm = localStorage.getItem(group);
-    if (!['control', 'trial'].includes(arm)) {
-      arm = crypto.getRandomValues(new Uint8Array(1))[0] < 128 ? 'control' : 'trial';
-      localStorage.setItem(group, arm);
-    }
-    // Never count deep links to a form as new hero exposures.
-    if (!pick && (!location.hash || location.hash === '#top')) sessionStorage.setItem(visit, arm);
-    exposed = sessionStorage.getItem(visit) === arm;
-    if (exposed) {
-      let link = hero;
-      if (arm === 'trial') {
-        link = hero.cloneNode(true);
-        link.href = '/yard/';
-        link.textContent = 'Design your yard';
-        link.removeAttribute('data-holiday-pick');
-        link.setAttribute('data-label', 'hero_yard');
-        hero.replaceWith(link);
-      }
-      link.addEventListener('click', () => metric('yard_click'));
-      metric('yard_exposure');
-    }
-  } catch (_) { /* Keep the control CTA when persistence is unavailable. */ }
+  exposed = !pick && (!location.hash || location.hash === '#top');
+  if (exposed) metric('yard_exposure');
+  hero.addEventListener('click', () => {exposed=true; metric('yard_click')});
+  if (returning) exposed=true;
 
   function eligibleService() {
     return ['pavers', 'turf', 'both'].includes(service.options[service.selectedIndex]?.getAttribute('data-key'));
@@ -79,12 +56,12 @@
   window.pclYardCampaign = () => {
     try {
       if (!exposed || !eligibleService() || localStorage.getItem('pcl_internal') === '1') return '';
-      return 'yard-v1:' + arm + lane;
+      return lane ? 'yard-v2:' + arm + lane : '';
     } catch (_) { return ''; }
   };
 
   // app.js reveals #inq-done only after res.ok. Leave its inquiry_success event intact.
-  if (exposed && done.hidden) {
+  if (returning && done.hidden) {
     const success = new MutationObserver(() => {
       if (done.hidden || !form.hidden) return;
       success.disconnect();
@@ -124,7 +101,7 @@
       notes.value = both;
       notes.dispatchEvent(new Event('change', {bubbles: true}));
     }
-    if (arm === 'trial') {
+    if (returning) {
       lane = ':' + entry.firstMode + ':' + entry.mode;
       metric('yard_return');
     }

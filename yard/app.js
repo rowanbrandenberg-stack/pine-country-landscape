@@ -21,7 +21,7 @@ if(live)document.documentElement.classList.add('live');
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
 const looks={patio:'Paver patio',lawn:'Open lawn',pines:'Pine garden'};
-const paths={self:['Sketch my own layout','Mark the patio, turf and features you want to keep.','draw'],team:['Have Pine Country design it','Share how you use your yard and let our team suggest a layout.','team'],estimate:['Request an estimate','Skip design and describe the work for our team to review.','estimate']};
+const paths={self:'Sketch my layout',team:'Design with Pine Country',estimate:'Request an estimate'};
 const services={pavers:'Pavers',turf:'Artificial turf',both:'Pavers and turf'};
 const intent=['Design and installation','Installation only','Design only','Still exploring'];
 const nextSteps=['An AI concept of my yard, reviewed by the team','A price range for my project','A site visit with Pine Country','A comparison of layout options','Just the estimate'];
@@ -34,7 +34,7 @@ const display=$('#display'),steps=$('#steps');
 const btn=(a,b,cl='button',ico='')=>'<button type="button" class="'+cl+'" data-act="'+a+'">'+(ico?icon(ico):'')+b+'</button>';
 function toast(t){let n=$('#status');n.hidden=false;n.textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,4500)}
 function dialog(title,body,extra=''){$('#dialogBody').innerHTML='<h2 id="dialogTitle">'+title+'</h2>'+body+extra+btn('close','Close',extra?'button secondary':'button');$('#dialog').showModal()}
-$('#how').onclick=()=>dialog('How it works','<h3>Explore a sample</h3><p>Drag the divider and try three AI concepts for the same fictional yard. These are illustrations, not photos of completed jobs.</p><h3>Show us your priorities</h3><p>Sketch on a photo, ask for layout help or skip design. Your own photo gets a hand-drawn overlay. The studio does not generate an AI image of your property.</p><h3>Get a written scope</h3><p>Pine Country checks the site, measurements, drainage, access and available materials before confirming pricing. A sketch is never a construction plan or an authorization to build.</p>');
+$('#how').onclick=()=>dialog('How it works','<p>Slide between the original yard and three example designs.</p><p>Upload a photo and tap three or more corners to mark each area. Or ask Pine Country for a layout.</p><p>Save the sketch or review your request. Your photo stays in this tab until you submit the inquiry.</p>');
 $('#reset').onclick=()=>dialog('Start a new yard?','<p>This clears your current photo, sketch and project notes from this tab.</p>',btn('restart','Clear this project'));
 function choose(x){
  s.mode=x;s.firstMode=s.firstMode||x;
@@ -45,37 +45,65 @@ function choose(x){
  show(x==='estimate'?'details':'design')
 }
 function gallery(){
- display.innerHTML='<div class="viewer"><img class="after" src="'+asset(s.style)+'" alt="'+looks[s.style]+' concept in a fenced yard with ponderosa pines"><img class="before" src="'+asset('before')+'" alt="The same example yard before landscaping"><span class="beforetag">Before</span><span class="aftertag">AI concept</span><div class="cut"><span>'+icon('move',26)+'</span></div><input id="split" aria-label="Compare original and concept" type="range" min="0" max="100" value="'+s.split+'"></div><div class="meta"><span class="sub">'+icon('compare',17)+'Drag to compare</span><span>One sample yard · Three ideas</span></div><div class="looks">'+Object.entries(looks).map(([k,v])=>'<button class="look" data-style="'+k+'" aria-pressed="'+(s.style===k)+'"><img src="'+asset(k)+'" alt=""><span>'+v+'</span></button>').join('')+'</div>';
- const slide=()=>{s.split=Number($('#split').value);$('.viewer').style.setProperty('--split',s.split+'%');$('.beforetag').hidden=s.split<20;$('.aftertag').hidden=s.split>74;$('#split').setAttribute('aria-valuetext',s.split+'% original photo')};
+ display.innerHTML='<div class="viewer"><img class="after" src="'+asset(s.style)+'" alt="'+looks[s.style]+' concept in a fenced yard with ponderosa pines"><img class="before" src="'+asset('before')+'" alt="The same example yard before landscaping"><span class="beforetag">Before</span><span class="aftertag">Sample design</span><div class="cut"><span>'+icon('move',22)+'</span></div><input id="split" aria-label="Compare original and design" type="range" min="0" max="100" value="'+s.split+'"></div><div class="looks" role="group" aria-label="Sample designs">'+Object.entries(looks).map(([k,v])=>'<button class="look" data-style="'+k+'" aria-pressed="'+(s.style===k)+'"><img src="'+asset(k)+'" alt=""><span>'+v+'</span></button>').join('')+'</div>';
+ const slide=()=>{s.split=Number($('#split').value);$('.viewer').style.setProperty('--split',s.split+'%');$('.beforetag').hidden=s.split<25;$('.aftertag').hidden=s.split>60;$('#split').setAttribute('aria-valuetext',s.split+'% original photo')};
  $('#split').oninput=slide;slide();
- document.querySelectorAll('.look').forEach(b=>b.onclick=()=>{s.style=b.dataset.style;s.selected=true;$('.after').src=asset(s.style);$('.after').alt=looks[s.style]+' concept in a fenced yard';if(s.split>80){$('#split').value=28;slide()}document.querySelectorAll('.look').forEach(x=>x.setAttribute('aria-pressed',x===b));if($('#refLabel'))$('#refLabel').textContent='Use '+looks[s.style].toLowerCase()+' as inspiration'})
+ document.querySelectorAll('.look').forEach(b=>b.onclick=()=>{
+  s.style=b.dataset.style;s.selected=true;$('.after').src=asset(s.style);$('.after').alt=looks[s.style]+' concept in a fenced yard';
+  if(s.split>80){$('#split').value=28;slide()}
+  document.querySelectorAll('.look').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if($('#refLabel'))$('#refLabel').textContent='Use '+looks[s.style].toLowerCase()+' as inspiration';
+ })
 }
 function home(){
- gallery();steps.innerHTML='<div class="eyebrow">Flagstaff yard studio</div><h1 tabindex="-1">Where would you like to start?</h1><p class="intro">Try out a layout, get design help or ask us to review a project you already have in mind.</p><div class="choices">'+Object.entries(paths).map(([k,v])=>'<button class="choice" data-mode="'+k+'"><span class="icon">'+icon(v[2],25)+'</span><span><b>'+v[0]+'</b><small>'+v[1]+'</small></span></button>').join('')+'</div><p class="note sub bottomnote">'+icon('lock',16)+'No account needed. You choose what to share.</p>';
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>choose(b.dataset.mode))
+ gallery();
+ steps.innerHTML='<h1 tabindex="-1">Design your yard</h1><div class="choices"><button data-mode="self" class="button">'+icon('photo',21)+(s.photo||s.sampleSketch?'Resume my sketch':'Upload a photo &amp; sketch')+'</button><button data-mode="team" class="choice">Design with Pine Country</button><button data-mode="estimate" class="choice">Request an estimate</button></div>'+(!s.photo&&!s.sampleSketch?btn('demo','Try the sample yard','link sample','draw'):'');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  const mode=b.dataset.mode;
+  choose(mode);
+  if(mode==='self'&&!s.photo&&!s.sampleSketch)$('#upload').click();
+ })
 }
 function clearPhoto(){uploadSerial++;loading=false;s.photo='';s.marked='';s.shapes=[];s.keepSketch=false;s.sampleSketch=false}
 function uploadBox(){
- return '<div class="upload">'+btn('photo',s.photo?'Replace my yard photo':'Add a photo of my yard','button secondary','photo')+'<p class="note">'+(s.photo?'Your photo stays in this tab until you choose to share it.':'Use a wide view from the door or corner. JPG, PNG or WebP up to 15 MB. Avoid faces and addresses.')+'</p>'+(s.photo?btn('remove','Remove photo','link'):'')+'</div>'
+ return '<div class="upload">'+btn('photo',s.photo?'Change photo':'Upload your yard photo','button secondary','photo')+(s.photo?btn('remove','Remove photo','link'):'<p class="note">JPG, PNG or WebP · 15 MB max</p>')+'</div>'
 }
-function heading(back,cta,h,desc){return btn(back,cta,'back')+'<h1 tabindex="-1">'+h+'</h1><p class="intro">'+desc+'</p>'}
+function heading(back,cta,h){return btn(back,'← '+cta,'back')+'<h1 tabindex="-1">'+h+'</h1>'}
 function field(k,title,ph,kind='text',max=110){return '<label class="field">'+title+' <small>Optional</small>'+(kind==='area'?'<textarea data-field="'+k+'" placeholder="'+ph+'" maxlength="'+max+'">'+esc(s[k])+'</textarea>':'<input data-field="'+k+'" type="text" placeholder="'+ph+'" maxlength="'+max+'" value="'+esc(s[k])+'">')+'</label>'}
 function drop(k,title,opts,req=false){return '<label class="field">'+title+(req?'':' <small>Optional</small>')+'<select data-field="'+k+'" '+(req?'required':'')+'><option value="">Choose one</option>'+opts.map(t=>'<option '+(s[k]===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
 function sketchView(){
  const src=s.photo||asset('before');
- display.innerHTML='<div id="board"></div><div class="line"><span class="note">'+(s.photo?'Your photo · Concept sketch':'Practice on the sample yard')+'</span>'+btn('exitSketch',s.photo?'Close editor':'Back to examples','link')+'</div>';
+ display.innerHTML='<div id="board"></div><div class="line"><span class="note">'+(s.photo?'Sketch':'Sample yard')+'</span>'+btn('exitSketch',s.photo?'Close editor':'Back to examples','link')+'</div>';
  editor=new YardSketch($('#board'),{src,shapes:structuredClone(s.shapes),onChange:sh=>{s.shapes=structuredClone(sh);s.marked='';s.keepSketch=sh.length>0;if(!s.choseService){let types=new Set(sh.map(r=>r.type));s.service=types.has('pavers')?(types.has('turf')?'both':'pavers'):types.has('turf')?'turf':''}}});
  editor.ready.catch(()=>toast('We couldn’t open the photo. Try another JPG or PNG.'))
 }
-function picture(src,label){display.innerHTML='<img class="single" src="'+src+'" alt="'+esc(label)+'"><div class="meta"><span>'+esc(label)+'</span>'+(s.stage==='review'?'<a class="link" download="Pine-Country-'+(s.photo?'yard':'sample')+(src.startsWith('data:')?'.jpg':'.webp')+'" href="'+src+'">'+icon('save')+'Save image</a>':'')+'</div>'}
+function picture(src,label){
+ const own=s.photo && (src===s.photo||src===s.marked);
+ display.innerHTML='<div class="frame"><img class="single" src="'+src+'" alt="'+esc(label)+'">'+(own?'':'<span class="aftertag">Sample yard</span>')+'</div>'+
+  (s.stage==='review'?'<a class="link" download="Pine-Country-'+(s.photo?'yard':'sample')+(src.startsWith('data:')?'.jpg':'.webp')+'" href="'+src+'">'+icon('save')+'Save image</a>':'');
+ const save=display.querySelector('a[download]');
+ if(save&&!src.startsWith('data:'))save.onclick=async event=>{
+  event.preventDefault();
+  try{
+   const response=await fetch(src);
+   if(!response.ok)throw Error();
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(await response.blob());
+   link.download=save.download;
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }catch{toast('Press and hold or right-click the image to save it.')}
+ }
+}
 function design(){
  const self=s.mode==='self',drawing=self&&(s.photo||s.sampleSketch)&&!s.pause;
  if(drawing)sketchView();else if(s.photo)picture(s.marked&&self?s.marked:s.photo,'Your yard photo');else gallery();
- steps.innerHTML=heading('home','Change starting point',self?'Sketch your yard':'Tell us about your yard',self?'Draw a layout on your own photo or practice on the example. You can also describe your idea in words.':'Tell us what should change and what you want to keep. A photo gives our team a useful starting point.')+
- uploadBox()+(!s.photo&&!drawing&&self?btn('practice','Sketch on the sample yard','link','draw'):s.photo&&self&&!drawing?btn('practice','Continue sketching','link','draw'):'')+
- field('notes',self?'What should the layout do?':'How do you use this space?','Room for six to eat outside, with a path to the gate.','area',260)+field('keep','What stays?','Keep the pines and leave the gate clear.')+
- (!s.photo&&!drawing?'<label class="ref"><input id="inspire" type="checkbox" '+(s.inspire?'checked':'')+'> <span id="refLabel">Use '+looks[s.style].toLowerCase()+' as inspiration</span></label>':'')+
- '<div class="stack">'+btn('details','Add project details')+'<p class="note">A sketch shows intent. Measurements and pricing come after review.</p></div>';
+ if(!drawing&&!s.photo)display.className='examples';
+ steps.innerHTML=heading('home','Back',self?'Sketch your yard':'Design with us')+
+ uploadBox()+(!drawing&&self?btn('practice',s.photo?'Resume sketch':'Sketch on the sample yard','link','draw'):'')+
+ field('notes',self?'Your ideas':'How will you use the yard?','A patio for six and a path to the gate','area',260)+field('keep','What stays?','Existing pines')+
+ (s.selected||(!s.photo&&!drawing)?'<label class="ref"><input id="inspire" type="checkbox" '+(s.inspire?'checked':'')+'> <span id="refLabel">Use '+looks[s.style].toLowerCase()+' as inspiration</span></label>':'')+
+ '<div class="stack">'+btn('details','Continue')+'</div>';
  if($('#inspire'))$('#inspire').onchange=e=>s.inspire=e.target.checked;
 }
 function photoLabel(){if(s.photo)return s.mode==='self'&&s.marked?'Your layout · Concept only':'Your yard · Original photo';if(s.mode==='self'&&s.marked)return 'Example yard · Your practice sketch';return 'AI concept · Example yard'}
@@ -83,18 +111,19 @@ function currentImage(){return (s.mode==='self'&&s.marked)||s.photo||asset(!s.in
 function project(){
  display.className='details';picture(currentImage(),photoLabel());
  const direct=s.mode==='estimate';
- steps.innerHTML=heading(direct?'home':'design',direct?'Change starting point':'Back to your ideas',direct?'Estimate request':'Project details',direct?'A rough idea is enough to start. Skip anything you don’t know yet.':'Help Pine Country understand the scope before a site visit.')+
- '<form id="scope"><label class="field">What are you considering?<select required data-field="service"><option value="">Choose a service</option>'+Object.entries(services).map(([k,v])=>'<option value="'+k+'" '+(s.service===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
- (direct?field('notes','Project summary','Replace the front walk and widen the turn.','area',260):drop('intent','What would you like help with?',intent,true))+
- drop('want','What would help you decide?',nextSteps)+'<p id="interest" class="note" hidden>We’re measuring interest. This does not order a rendering or authorize AI processing.</p>'+drop('priority','How would you like to approach the work?',priorities)+'<details class="extra"><summary>Size, timing &amp; budget <small>Optional</small></summary>'+field('size','Approximate size','For example, 12 × 18 ft or 300 sq ft','text',62)+drop('when','When would you like it done?',plans)+field('cost','Budget you have in mind','A range or “I’m not sure yet”','text',55)+'</details>'+
- (direct?'<div style="margin-top:16px">'+uploadBox()+'</div>':'')+
- '<p class="hint">We’ll look at your priorities, access and site conditions before pricing the work. You can leave the budget open.</p><div class="stack">'+btn('review','Review project brief')+'</div></form>';
+ steps.innerHTML=heading(direct?'home':'design','Back',direct?'Get an estimate':'Project details')+
+ '<form id="scope"><label class="field">Project<select required data-field="service"><option value="">Choose a service</option>'+Object.entries(services).map(([k,v])=>'<option value="'+k+'" '+(s.service===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
+ (direct?field('notes','Project summary','Replace the front walk','area',260):drop('intent','Scope',intent,true))+
+ drop('want','What would help you decide?',nextSteps)+'<p id="interest" class="note" hidden>No image is ordered or shared with an AI service.</p>'+
+ '<details class="extra"><summary>Size, timing &amp; budget <small>Optional</small></summary>'+field('size','Size','12 × 18 ft','text',62)+drop('when','Timing',plans)+drop('priority','Approach',priorities)+field('cost','Budget','Your range','text',55)+'</details>'+
+ (direct?uploadBox():'')+
+ '<div class="stack">'+btn('review','Review project')+'</div></form>';
  const want=$('[data-field="want"]');const hint=()=>{$('#interest').hidden=want.value!==nextSteps[0]};want.onchange=hint;hint();
  $('[data-field="service"]').onchange=e=>{s.service=e.target.value;s.choseService=!!s.service};
  $('#scope').onsubmit=e=>{e.preventDefault();show('review')};
 }
 function rows(){
- const r=[['Path',paths[s.mode][0]],['Project',services[s.service]],['Goal',s.mode==='estimate'?'Estimate requested':s.intent]];
+ const r=[['Path',paths[s.mode]],['Project',services[s.service]],['Goal',s.mode==='estimate'?'Estimate requested':s.intent]];
  if(s.mode!=='estimate'&&s.inspire)r.push(['Inspiration',looks[s.style]+' sample']);
  if(s.mode==='self'&&s.shapes.length)r.push(['Sketch',(s.photo?'Own photo':'Sample yard')+' · '+[...new Set(s.shapes.map(t=>({pavers:'pavers',turf:'turf',keep:'keep in place'})[t.type]))].join(', ')]);
  r.push(['Next step',s.want],['Approach',s.priority],['Size',s.size],['Timing',s.when],['Budget',s.cost],['Priorities',s.notes],['Keep',s.mode==='estimate'?'':s.keep]);
@@ -103,13 +132,11 @@ function rows(){
 function brief(){return ['Pine Country Yard Studio',...rows().map(([k,v])=>k+' — '+v),'Concept only. Confirm scope, grading, access, dimensions and materials on site.'].join('\n')}
 function review(){
  picture(currentImage(),photoLabel());
- steps.innerHTML=heading('details','Edit project details','Your project brief','See how your ideas fit together. Save a copy or ask Pine Country to talk through the options.')+
- '<p class="print">Pine Country Landscape · Concept only · Site review required</p><dl>'+rows().map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
- '<p class="hint">This is a starting point. We’ll discuss what to keep, simplify or build in stages before quoting. We’ll explain any consultation fee before you book. Nothing here schedules work or commits you to a price.</p>'+
- (s.want===nextSteps[0]?'<p class="hint">Your interest in a reviewed AI concept is recorded in the brief. Your photo has not been sent to an AI service.</p>':'')+
- (s.intent==='Design only'&&s.mode!=='estimate'?'<p class="hint caution">Design-only interest is a request for discussion. No standalone design service is booked here.</p>':'')+
- '<div class="stack">'+btn('connect',s.mode==='estimate'?'Discuss my estimate request':'Talk through my options')+
- '<div class="line">'+btn('print','Save my plan as PDF','link','print')+btn('copy','Copy notes','link','copy')+'</div><p class="note">You can save a copy without sharing contact details.</p>'+'</div>'
+ steps.innerHTML=heading('details','Edit','Your project')+
+ '<p class="print">Pine Country Landscape · Concept only</p><dl>'+rows().map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'+
+ (s.want===nextSteps[0]?'<p class="hint">No photo has been sent to an AI service.</p>':'')+
+ '<div class="stack">'+btn('connect',s.mode==='estimate'?'Request an estimate':s.mode==='team'?'Request a design':'Discuss my sketch')+
+ '<div class="line">'+btn('print','Save as PDF','link','print')+btn('copy','Copy notes','link','copy')+'</div></div>'
 }
 function makeEntry(){
  return {id:crypto.randomUUID(),service:s.service,notes:brief(),photos:[s.photo,s.photo&&s.mode==='self'&&s.marked].filter(Boolean),mode:s.mode,firstMode:s.firstMode}
@@ -142,13 +169,14 @@ async function readPhoto(f){
  let c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(pic.width,pic.height));c.width=Math.max(1,Math.round(pic.width*scale));c.height=Math.max(1,Math.round(pic.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(pic,0,0,c.width,c.height);pic.close();
  let jpg;for(let q of [.88,.76,.64,.53,.39]){jpg=c.toDataURL('image/jpeg',q);if(jpg.length<1450000)break}
  if(jpg.length>1499900)throw Error();
- clearPhoto();s.photo=jpg;s.pause=false;show(s.stage);toast('Photo ready. Stored only in this tab.')
+ clearPhoto();s.photo=jpg;s.pause=false;show(s.stage);toast('Photo ready.')
  }catch(e){if(uploadSerial===token)toast('We couldn’t read this photo. Try a different JPG or PNG.')}finally{if(uploadSerial===token)loading=false}
 }
 $('#upload').onchange=e=>{readPhoto(e.target.files[0]);e.target.value=''};
 document.addEventListener('click',async e=>{
  if(e.target.closest('a[download]'))toast('If the download doesn’t start, press and hold or right-click the image to save it.');
  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
+ if(a==='demo'){s.sampleSketch=true;s.pause=false;choose('self')}
  if(a==='close')$('#dialog').close();
  if(a==='connect')contactForm();
  if(a==='restart'){$('#dialog').close();clearPhoto();s=initial();show('start')}
@@ -172,10 +200,9 @@ show('start',false);
 function contactForm(){
  const entry=makeEntry(),count=entry.photos.length;
  const evidence=count===2?'Your yard photo and marked copy':count?'Your yard photo':'No photo';
- const a='Review on Pine Country’s form';
- const b='Please review your details on the next page and submit the form there. This step sends no request.';
- dialog('Let’s talk about your yard',
- '<p>Which part would you like to tackle first? We can talk through a smaller first step or the whole project.</p>'+
+ const a='Review before sending';
+ const b='Submit on the next page to send your request.';
+ dialog('Contact details',
  '<form id="reach" autocomplete="'+(live?'on':'off')+'">'+
  '<div class="pair"><label class="field">Your name<input id="rName" autocomplete="'+(live?'name':'off')+'" type="text" required maxlength="80" placeholder="Full name"></label>'+
  '<label class="field">Project ZIP<input id="rZip" inputmode="numeric" type="text" autocomplete="'+(live?'postal-code':'off')+'" required pattern="[0-9]{5}" maxlength="5" title="Enter a 5-digit ZIP code" placeholder="86001"></label></div>'+
@@ -183,7 +210,7 @@ function contactForm(){
  '<label class="field" id="mailField">Email address<input id="rMail" type="email" placeholder="name@example.com" autocomplete="'+(live?'email':'off')+'" maxlength="254" required></label>'+
  '<label class="field" hidden id="callField">Phone number<input id="rCall" type="tel" autocomplete="'+(live?'tel':'off')+'" maxlength="22" disabled placeholder="(928) 555-0100"></label>'+
  '<label class="ref"><input type="checkbox" required id="rYes"><span id="consentText">I’d like Pine Country to email me about this project only.</span></label>'+
- '<p class="hint">'+esc(services[s.service])+' · '+evidence+'<br>Includes your project notes. Sample photos stay out of the request.</p>'+
+ '<p class="hint">'+esc(services[s.service])+' · '+evidence+'<br>Includes notes. Sample images stay private.</p>'+
  '<p class="note">'+b+'</p><button type="submit" class="button">'+a+'</button></form>');
  const form=$('#reach'),mail=$('#rMail'),phone=$('#rCall'),name=$('#rName'),zip=$('#rZip'),yes=$('#rYes');
  const select=email=>{
