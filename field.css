@@ -44,6 +44,7 @@ h1,h2,h3,p,ul,ol,figure,blockquote,fieldset,legend{margin:0;padding:0;font:inher
 .frames img{transition:opacity .55s ease;user-select:none;-webkit-user-drag:none}
 .frames img[aria-hidden=true]{opacity:0}
 .turf-crew{object-position:55% 62%}
+.stone-walkway{object-position:50% 62%}
 .paver-patio{object-position:50% 59%}
 .berm-watering{object-position:39% 51%}
 .hero2 h1{position:absolute;top:48%;left:50%;width:min(47vw,820px);transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 18px #0002)}
@@ -256,6 +257,7 @@ input::file-selector-button{background:var(--tint);border:none;margin-right:12px
  .switch button{width:44px}
  .switch svg{width:29px}
  .turf-crew{object-position:78% 50%}
+ .stone-walkway{object-position:38% 50%}
  .paver-patio{object-position:54% 48%}
  .berm-watering{object-position:42% 50%}
  .feature{gap:11px;font-size:20px}
