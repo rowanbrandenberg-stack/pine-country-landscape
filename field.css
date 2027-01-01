@@ -297,12 +297,14 @@ input::file-selector-button{background:var(--tint);border:none;margin-right:12px
 .tile:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 38%,#000c 100%)}
 .tile span{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(10px,1.1vw,20px);font-weight:700;font-size:clamp(16px,1.35vw,25px);line-height:1.18;letter-spacing:-.02em;text-wrap:balance}
 .ex{position:absolute;z-index:1;top:10px;left:10px;padding:3px 8px;background:#101111c7;color:white;font-size:13px;line-height:1.35;font-style:normal}
+.ex.exr{left:auto;right:10px}
 .tile-note{margin-top:16px;font-size:14px;color:var(--muted)}
 .tile-more{display:flex;gap:26px;margin-top:22px}
 .tile-more a{border-bottom:1px solid;padding:10px 0 6px}
 .service-photo{position:relative}
 .sub .service-photo .ex{top:auto;bottom:14px;left:var(--edge)}
-.ph-snow{object-position:50% 20%}.ph-heat{object-position:50% 22%}.ph-xmas{object-position:50% 5%}.ph-irr{object-position:50% 60%}
+.ph-snow{object-position:50% 70%}.ph-heat{object-position:30% 30%}.ph-xmas{object-position:50% 50%}.ph-irr{object-position:50% 60%}
 @media(hover:hover){.tile:hover img{transform:scale(1.03)}}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{aspect-ratio:1}.hero-trust{top:calc(45% + 11.5vw)}.ex{top:7px;left:7px;font-size:12px;padding:2px 6px}}
+.tile img[src*=lighting]{object-position:0 50%}
