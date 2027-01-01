@@ -585,7 +585,7 @@
             "<small>" + fmtDay(ds, { weekday: "short" }) + "</small><b>" + fmtDay(ds, { day: "numeric" }) + "</b><span>" + (n ? fmtDay(ds, { month: "short" }) : "Full") + "</span></button>";
         }).join("");
         $$(".day", daysEl).forEach(function (b) { b.addEventListener("click", function () { chooseDay(b.getAttribute("data-day")); }); });
-        var first = keys.filter(function (k) { return S.days[k].length; })[0];
+        var first = S.time && (S.days[S.day] || []).indexOf(S.time) >= 0 ? S.day : keys.filter(function (k) { return S.days[k].length; })[0];
         if (first) chooseDay(first); else slotsEl.innerHTML = '<p class="slots-empty">No openings in the next few weeks. Call or text ' + esc(C.phoneDisplay) + " and we will fit you in.</p>";
         if (note) slotsEl.insertAdjacentHTML("afterbegin", '<p class="slots-empty">' + esc(note) + "</p>");
       }).catch(function () {
@@ -605,6 +605,42 @@
         : '<p class="slots-empty">That day is full. Try another.</p>';
       $$(".slot", slotsEl).forEach(function (b) { b.addEventListener("click", function () { S.time = b.getAttribute("data-t"); go(3); $("#bk-name").focus({ preventScroll: true }); }); });
     }
+
+    // Homepage slot picker: real open times on the page. Tapping one opens the booking panel at the details step.
+    function paintPick() {
+      var daysEl = $("#pk-days"), slotsEl = $("#pk-slots"), svc = svcById("estimate");
+      if (!daysEl || !svc) return;
+      daysEl.innerHTML = '<div class="day-skel"></div><div class="day-skel"></div><div class="day-skel"></div><div class="day-skel"></div>';
+      slotsEl.innerHTML = '<div class="slots-loading" role="status"><span class="spin" aria-hidden="true"></span><span>Checking open times...</span></div>';
+      (LIVE ? fetchSlots(svc.id) : demoSlots(svc.minutes)).then(function (res) {
+        var all = res.days || {}, open = Object.keys(all).sort().filter(function (k) { return all[k].length; });
+        if (!open.length) throw new Error("none");
+        function book(ds, t) {
+          S.svc = svc; S.day = ds; S.time = t;
+          $$(".opt", pick).forEach(function (o) { o.setAttribute("aria-checked", String(o.getAttribute("data-id") === svc.id)); });
+          renderSummary("#bk-sum-1", false);
+          go(t ? 3 : 2); loadSlots();
+          location.hash = "book";
+          if (t) setTimeout(function () { $("#bk-name").focus({ preventScroll: true }); }, 60);
+          track("pick_slot", t ? "slot" : "more");
+        }
+        function show(ds) {
+          $$(".day", daysEl).forEach(function (d) { d.setAttribute("aria-pressed", String(d.getAttribute("data-day") === ds)); });
+          var hours = all[ds].filter(function (t) { return /:00$/.test(t); }), list = hours.length ? hours : all[ds];
+          slotsEl.innerHTML = list.map(function (t) { return '<button type="button" class="slot" data-t="' + t + '">' + fmtTime(t) + "</button>"; }).join("");
+          $$(".slot", slotsEl).forEach(function (b) { b.addEventListener("click", function () { book(ds, b.getAttribute("data-t")); }); });
+        }
+        daysEl.innerHTML = open.map(function (ds) {
+          return '<button type="button" class="day" aria-pressed="false" data-day="' + ds + '"><small>' + fmtDay(ds, { weekday: "short" }) + "</small><b>" + fmtDay(ds, { day: "numeric" }) + "</b><span>" + fmtDay(ds, { month: "short" }) + "</span></button>";
+        }).join("");
+        $$(".day", daysEl).forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-day")); }); });
+        show(open[0]);
+      }).catch(function () {
+        daysEl.innerHTML = "";
+        slotsEl.innerHTML = '<p class="slots-empty">Text or call 928 863 8198 and we will find you a time.</p>';
+      });
+    }
+    paintPick();
 
     var form = $("#bk-form");
     form.addEventListener("submit", function (e) {
@@ -630,7 +666,7 @@
             S.svc.name + " on " + when + " at " + payload.address + ". " +
             (payload.email ? "A confirmation is on its way to " + payload.email + ". " : "") +
             "We will reach out before the visit. Need to change it? Call or text " + C.phoneDisplay + ".";
-          go(4); track("booking_success", S.svc.id);
+          go(4); track("booking_success", S.svc.id); paintPick();
           booker.scrollIntoView({ behavior: "smooth", block: "start" });
         } else if (res && res.error === "taken") {
           msg(out, "");

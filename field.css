@@ -308,3 +308,24 @@ input::file-selector-button{background:var(--tint);border:none;margin-right:12px
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{aspect-ratio:1}.hero-trust{top:calc(45% + 11.5vw)}.ex{top:7px;left:7px;font-size:12px;padding:2px 6px}}
 .tile img[src*=lighting]{object-position:0 50%}
+
+/* Homepage slot picker */
+.hero-phone{position:absolute;left:50%;top:calc(48% + min(6.2vw,108px) + 3.5*clamp(15px,1.25vw,22px));transform:translateX(-50%);color:#fff;font-size:18px;border-bottom:1px solid;padding:8px 0 5px;white-space:nowrap}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(32px,6vw,110px);padding:clamp(56px,7vw,110px) var(--edge);background:#1c3328;color:#fff}
+.pick h2{font-size:clamp(36px,4.4vw,84px);line-height:1.04;letter-spacing:-.05em;font-weight:400}
+.pick-side p{margin-top:16px;max-width:32ch;color:#d5ddd7}
+.pick-phone{margin-top:34px}
+.pick-phone>span{font-size:clamp(24px,2vw,34px);letter-spacing:-.02em;white-space:nowrap}
+.pick-phone div{display:flex;gap:26px;margin-top:6px}
+.pick-phone a{border-bottom:1px solid;padding:10px 0 5px}
+.pick-cal{min-width:0;display:grid;gap:22px;align-content:start}
+.pick .day,.pick .slot{background:transparent;border:1px solid #ffffff4d;color:#fff}
+.pick .day small,.pick .day span,.pick .slots-loading,.pick .slots-empty{color:#c3cec7}
+.pick .day[aria-pressed="true"]{background:#fff;border-color:#fff;color:#1c3328}
+.pick .day[aria-pressed="true"] small,.pick .day[aria-pressed="true"] span{color:#4b5c53}
+.pick .slot{padding:16px 8px}
+.pick .slot:hover{background:#fff;color:#1c3328;border-color:#fff}
+.pick .day:focus-visible,.pick .slot:focus-visible{outline-color:#fff}
+.pick .day-skel{opacity:.14}
+.pick .days{scrollbar-color:#ffffff59 transparent}
+@media(max-width:760px){.hero-phone{top:calc(45% + 11.5vw + 54px)}.pick{grid-template-columns:1fr;gap:34px}.pick .slots{grid-template-columns:repeat(3,1fr)}}

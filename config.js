@@ -38,7 +38,7 @@ window.PCL_CONFIG = {
   phoneHref: "+19288638198",
 
   // Booking rules (the Apps Script enforces the same rules server side).
-  workDays: [0, 1, 3, 5, 6], // Sun, Mon, Wed, Fri, Sat
+  workDays: [0, 1, 2, 3, 4, 5, 6], // every day
   dayStart: "08:00",
   dayEnd: "17:00",
   minNoticeHours: 24,
