@@ -236,7 +236,8 @@
   function pickKind(k) {
     if (!iq || !k) return false;
     var hit = false;
-    Array.prototype.forEach.call(iq.service.options, function (o, i) { if (!hit && o.getAttribute("data-key") === k) { iq.service.selectedIndex = i; hit = true; } });
+    Array.prototype.forEach.call(iq.service.options, function (o, i) { if (!hit && (o.getAttribute("data-pick") || o.getAttribute("data-key")) === k) { iq.service.selectedIndex = i; hit = true; } });
+    if (!hit && k === "driveway" && pickKind("pavers")) { var pv = $("#iq-pv-type"); if (pv) pv.value = "Driveway"; return true; }
     if (hit) iq.service.dispatchEvent(new Event("change", { bubbles: true }));
     return hit;
   }
