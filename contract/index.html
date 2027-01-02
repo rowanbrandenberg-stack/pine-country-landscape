@@ -30,11 +30,12 @@
     <p class="eyebrow">Review and sign</p>
     <h1 data-title>Your agreement</h1>
     <p class="lede">Read it over, fill in your details, and sign with your finger or mouse. You get a copy by email right away. Questions first? Text Rowan at <a data-sms href="sms:+19288638198">(928) 863-8198</a>.</p>
+    <p><button class="btn btn-line" type="button" onclick="document.getElementById('sign').scrollIntoView({behavior:'smooth'})">Go to signature</button></p>
   </div>
 
   <article class="ct-doc card" id="doc" aria-live="polite"></article>
 
-  <form class="ct-sign card" id="sign" novalidate>
+  <form class="ct-sign card" id="sign" style="scroll-margin-top:84px" novalidate>
     <h2>Your details</h2>
     <div class="row2">
       <div class="field"><label for="c-name">Full name (property owner)</label><input id="c-name" name="name" autocomplete="name" required></div>

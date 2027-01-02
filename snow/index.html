@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snow Removal Sign Up | Pine Country Landscape</title>
+<meta name="description" content="Driveway and walks cleared automatically at 2 inches. Sign up on your phone in about a minute.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pinecountrylandscape.com/snow-removal-flagstaff/">
+<meta property="og:title" content="Snow removal by Pine Country Landscape">
+<meta property="og:description" content="Driveway and walks cleared automatically at 2 inches. Sign up on your phone.">
+<meta property="og:image" content="https://pinecountrylandscape.com/img/haul-tundra.jpg">
+<meta name="theme-color" content="#1c3328">
+<link rel="icon" href="/img/pc.svg" type="image/svg+xml">
+<link rel="preload" href="/yard/assets/body.woff" as="font" type="font/woff" crossorigin>
+<!-- Door to door sign up page. The printed QR code points here, so keep this address working. Prices come from config.js. -->
+<style>
+@font-face{font-family:DM;src:url('/yard/assets/body.woff') format('woff');font-display:swap}
+@font-face{font-family:DM;src:url('/yard/assets/bold.woff') format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#101111;font:400 17px/1.45 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,fieldset,legend{margin:0;padding:0;border:0}
+[hidden]{display:none!important}
+.top{background:#1c3328;color:#fff;padding:18px 22px 26px}
+.top>*,main,footer{max-width:520px;margin-inline:auto}
+.top img{display:block;width:150px;height:auto}
+h1{font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:-.045em;font-weight:400;margin-top:22px}
+.how{list-style:none;margin-top:14px;display:grid;gap:5px}
+.how li{padding-left:27px;position:relative}
+.how li:before{content:'';position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid #d6a63a;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+main{padding:22px}
+form{display:grid;gap:15px}
+legend,h2{font-size:21px;letter-spacing:-.025em;margin-bottom:10px;font-weight:700}
+.plans{display:grid;gap:10px}
+.plans label{position:relative;cursor:pointer;display:block}
+.plans input{position:absolute;opacity:0;width:1px;height:1px}
+.plans span{display:grid;grid-template-columns:1fr auto;gap:1px 12px;padding:13px 15px;border:2px solid #d1d4d1}
+.plans b{font-size:18px}
+.plans small{grid-column:1/-1;font-size:15px;color:#4d5653}
+.plans input:checked+span{border-color:#1c3328;background:#eef3ef}
+.plans input:focus-visible+span{outline:3px solid #4288b7;outline-offset:2px}
+.field{display:grid;gap:5px}
+.field label{font-size:15px}
+.field input{font:inherit;color:inherit;width:100%;min-height:50px;padding:11px 13px;border:1.5px solid #aeb5b0;border-radius:0;background:#fff}
+.field input:focus{outline:3px solid #4288b766;border-color:#4288b7}
+.field input[aria-invalid=true]{border-color:#9d2520}
+.btn{font:inherit;font-weight:700;font-size:19px;min-height:58px;width:100%;border:0;background:#1c3328;color:#fff;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.line{background:#fff;color:#101111;border:1.5px solid #aeb5b0;font-weight:400;font-size:17px;margin-top:24px}
+.msg{font-weight:700;color:#9d2520}.msg:empty{display:none}.msg.ok{color:#12694c}
+.fine{font-size:15px;color:#4d5653}
+a{color:inherit}
+.hp{position:absolute;left:-9999px}
+#done p{margin-top:10px}
+#done h2{font-size:34px;font-weight:400;line-height:1.1;letter-spacing:-.04em}
+footer{padding:4px 22px 40px;font-size:15px;color:#4d5653;display:grid;gap:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/" aria-label="Pine Country Landscape home"><img src="/img/pine-country.svg" width="1060" height="206" alt="Pine Country Landscape"></a>
+  <h1>Snow falls.<br>We clear it.</h1>
+  <ul class="how">
+    <li>We come automatically at <span data-trigger>2 inches</span></li>
+    <li>Driveway, front walk, steps and entry</li>
+    <li>You never have to call</li>
+  </ul>
+</header>
+<main id="main">
+  <form id="door" novalidate>
+    <fieldset>
+      <legend>Pick one</legend>
+      <div class="plans">
+        <label><input type="radio" name="plan" value="full" checked><span><b>Whole winter</b><b data-season>$1,500</b><small>One flat price through April 1, no limit on storms.</small></span></label>
+        <label><input type="radio" name="plan" value="per-push"><span><b>Per push</b><b data-push>$100</b><small>Pay only when we clear. No contract.</small></span></label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="d-name">Full name</label><input id="d-name" name="name" autocomplete="name" autocapitalize="words" required></div>
+    <div class="field"><label for="d-address">Address to clear</label><input id="d-address" name="address" autocomplete="street-address" autocapitalize="words" required></div>
+    <div class="field"><label for="d-phone">Mobile number</label><input id="d-phone" name="phone" type="tel" autocomplete="tel" required></div>
+    <div class="field" data-email><label for="d-email">Email, for your signed copy</label><input id="d-email" name="email" type="email" autocomplete="email"></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="msg" role="alert"></p>
+    <button class="btn" type="submit">Next: review and sign</button>
+    <p class="fine" data-next>You read the agreement and sign with your finger. Nothing to pay today.</p>
+  </form>
+  <section id="done" tabindex="-1" hidden>
+    <h2>You are signed up.</h2>
+    <p data-done></p>
+    <p>Rowan will text you to confirm and set up payment.</p>
+    <button class="btn line" type="button" id="again">Sign up another home</button>
+  </section>
+</main>
+<footer>
+  <p>Prices are for a standard driveway, 2 car and up to 60 feet. Longer or questions? <a data-sms href="sms:+19288638198">Text Rowan</a> at <span style="white-space:nowrap">928 863 8198</span>.</p>
+  <p>Licensed, bonded and insured. <span data-roc>ROC 368709</span></p>
+</footer>
+<script src="/config.js?v=20270101b"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.PCL_CONFIG || {}, S = C.snow || {}, $ = function (s) { return document.querySelector(s); };
+  var f = $("#door"), out = $(".msg"), btn = f.querySelector(".btn"), phone = "928 863 8198";
+  var full = (S.plans || []).filter(function (p) { return p.id === "full"; })[0];
+  var season = full ? "$" + Number(full.price).toLocaleString("en-US") : "$1,500", push = S.perPush || "$100";
+  $("[data-season]").textContent = season; $("[data-push]").textContent = push;
+  if (S.trigger) $("[data-trigger]").textContent = S.trigger;
+  if (C.rocNumber) $("[data-roc]").textContent = C.rocNumber;
+  $("[data-sms]").href = "sms:" + (C.phoneHref || "+19288638198") + "?&body=" + encodeURIComponent("Hi Rowan, I have a question about snow removal. My address: ");
+
+  // Testing on any address other than the live site never sends anything.
+  var LIVE = !!C.bookingEndpoint && location.hostname === "pinecountrylandscape.com";
+  function track(ev, label) {
+    if (!LIVE) return;
+    var internal = false; try { internal = localStorage.getItem("pcl_internal") === "1"; } catch (x) {}
+    try { navigator.sendBeacon(C.bookingEndpoint, new Blob([JSON.stringify({ action: "ev", ev: ev, label: label || "", page: "/snow/", src: "door_qr", med: "qr", cmp: "snow_door", refHost: "", dev: window.matchMedia("(max-width: 820px)").matches ? "phone" : "desktop", internal: internal })], { type: "text/plain" })); } catch (x) {}
+  }
+  track("page_view");
+
+  function sync() {
+    var s = f.plan.value === "full";
+    $("[data-email]").hidden = !s;
+    btn.textContent = s ? "Next: review and sign" : "Sign me up";
+    $("[data-next]").textContent = s ? "You read the agreement and sign with your finger. Nothing to pay today." : "Nothing to pay today. Rowan texts you to confirm.";
+    out.textContent = "";
+  }
+  f.addEventListener("change", function (e) { if (e.target.name === "plan") sync(); });
+  sync();
+
+  function bad(el, m) { el.setAttribute("aria-invalid", "true"); el.focus(); out.className = "msg"; out.textContent = m; }
+  function send(d) {
+    if (!LIVE) return new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 400); });
+    return Promise.race([
+      fetch(C.bookingEndpoint, { method: "POST", body: JSON.stringify(d), keepalive: true }).then(function (r) { return r.json(); }),
+      new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, 20000); })
+    ]);
+  }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (btn.disabled) return;
+    [].forEach.call(f.querySelectorAll("[aria-invalid]"), function (el) { el.removeAttribute("aria-invalid"); });
+    var v = function (k) { return f[k].value.trim(); }, isSeason = f.plan.value === "full";
+    if (!v("name")) return bad(f.name, "Please add your name.");
+    if (!v("address")) return bad(f.address, "Please add the address to clear.");
+    if (v("phone").replace(/\D/g, "").length < 10) return bad(f.phone, "Please add a 10 digit mobile number.");
+    if (isSeason && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return bad(f.email, "Please add an email so we can send your signed copy.");
+    if (f.website.value) return;
+    btn.disabled = true; out.className = "msg ok"; out.textContent = "One second...";
+    var label = isSeason ? "Season snow contract, " + season : "Snow per push, " + push + " automatic at " + (S.trigger || "2 inches");
+    var d = { action: "snow", name: v("name"), address: v("address"), phone: v("phone"), email: isSeason ? v("email") : "",
+      plan: isSeason ? "season" : "per-push", driveway: "standard", walks: true, notes: "[" + label + "] Signed up from the door QR code", website: "" };
+    var toContract = function () {
+      location.href = "/contract/?t=snow&plan=full&" + ["name", "address", "phone", "email"].map(function (k) { return k + "=" + encodeURIComponent(d[k]); }).join("&");
+    };
+    send(d).then(function (r) {
+      if (!r || !r.ok) throw new Error("not ok");
+      track("snow_success", d.plan);
+      if (isSeason) return toContract();
+      $("[data-done]").textContent = d.address + " gets cleared automatically at " + (S.trigger || "2 inches") + ", " + push + " a push.";
+      f.hidden = true; $("#done").hidden = false; $("#done").focus({ preventScroll: true }); window.scrollTo(0, 0);
+      btn.disabled = false; out.textContent = "";
+    }).catch(function () {
+      // The signed contract is its own record, so a season customer can still finish.
+      if (isSeason) return toContract();
+      btn.disabled = false; out.className = "msg"; out.textContent = "We could not confirm that went through. Please text Rowan at " + phone + " with your address and he will set you up.";
+    });
+  });
+  $("#again").addEventListener("click", function () { f.reset(); sync(); $("#done").hidden = true; f.hidden = false; window.scrollTo(0, 0); });
+  // Coming back from the contract page with the back button: let the form be used again.
+  window.addEventListener("pageshow", function () { btn.disabled = false; sync(); });
+})();
+</script>
+</body>
+</html>
